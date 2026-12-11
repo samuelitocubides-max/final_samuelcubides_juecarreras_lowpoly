@@ -1,18 +1,17 @@
 from ursina import *
-import config
+from modes.time_trial import TimeTrial
+from maps.desert_map import DesertMap
+from entities.vehicle import Vehicle
+from core.follow_camera import FollowCamera
 
-def main():
-    app = Ursina(
-        title=config.WINDOW_TITLE,
-        size=config.WINDOW_SIZE,
-        fullscreen=config.FULLSCREEN,
-        borderles=False,
-    )
+app = Ursina()
 
-    cubo = Entity(model="cube", color=color.orange, scale=2)
-    cubo.update = lambda: setattr(cubo, "rotation_y", cubo.rotation_y + 1)
+window.title = 'Low Poly Racer'
+window.color = color.rgb(150, 200, 235)
 
-    app.run
+mapa = DesertMap()
+jugador = Vehicle(position=(0, 1, 0))
+FollowCamera(jugador)
 
-if __name__ == "__main__":
-    main()  
+TimeTrial(jugador, duration=120)
+app.run()
